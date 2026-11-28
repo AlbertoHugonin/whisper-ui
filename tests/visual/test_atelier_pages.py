@@ -866,3 +866,29 @@ def test_upload_wizard_alternative_sources(atelier_page,atelier_app,tmp_path):
     with wave.open(io.BytesIO(audio),'rb') as wav:
         assert wav.getnchannels()==1 and wav.getframerate()==16000 and wav.getsampwidth()==2
     assert not errors,errors
+
+
+@pytest.mark.parametrize('viewport',[(1366,650),(428,926)])
+def test_signal_production_themes(atelier_page,viewport):
+    page,_,errors=atelier_page
+    page.set_viewport_size({'width':viewport[0],'height':viewport[1]})
+    page.goto(ORIGIN+'/')
+    page.wait_for_function('!!window.Alpine && document.documentElement.hasAttribute("data-theme")')
+    assert page.locator('.signal-preview-label').count()==0
+    assert page.locator('link[href*="atelier-signal.css?v=signal-r2"]').count()==1
+    for theme,primary in [('whisper-light','#2458a8'),('whisper-dark','#8eb6ff')]:
+        if page.locator('html').get_attribute('data-theme')!=theme:
+            page.locator('.atelier-topbar button.atelier-icon-button').click()
+        page.wait_for_function('(theme)=>document.documentElement.dataset.theme===theme',arg=theme)
+        assert page.evaluate("getComputedStyle(document.documentElement).getPropertyValue('--color-primary').trim()") == primary
+        page.reload()
+        page.wait_for_function('(theme)=>document.documentElement.dataset.theme===theme',arg=theme)
+        assert page.evaluate('document.scrollingElement.scrollWidth<=innerWidth+2')
+        assert page.locator('.atelier-topbar').is_visible()
+        page.locator('.signal-skip').focus()
+        page.keyboard.press('Enter')
+        assert page.evaluate("document.activeElement.id==='main'")
+        page.locator('.atelier-topbar button.atelier-icon-button').focus()
+        assert page.locator('.atelier-topbar button.atelier-icon-button').evaluate("e=>getComputedStyle(e).outlineStyle!=='none'")
+        page.screenshot(path=f'.qa-artifacts/signal-final-{viewport[0]}-{theme}.png',animations='disabled')
+    assert not errors,errors

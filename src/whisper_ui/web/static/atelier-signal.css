@@ -2,7 +2,7 @@
 :root,[data-theme="whisper-dark"]{
  color-scheme:dark;--color-base-100:#1b222d;--color-base-200:#222b38;--color-base-300:#2d3847;--color-base-content:#eef2f8;
  --color-primary:#8eb6ff;--color-primary-content:#101e35;--color-secondary:#b8c5da;--color-secondary-content:#182234;--color-accent:#8eb6ff;--color-accent-content:#101e35;
- --color-neutral:#344154;--color-neutral-content:#f3f6fa;--color-info:#8eb6ff;--color-success:#80d7aa;--color-warning:#f2c17d;--color-error:#ff9c9e;
+ --color-neutral:#344154;--color-neutral-content:#f3f6fa;--color-info:#8eb6ff;--color-info-content:#101e35;--color-success:#80d7aa;--color-success-content:#10271d;--color-warning:#f2c17d;--color-warning-content:#30200c;--color-error:#ff9c9e;--color-error-content:#391317;
  --atelier-backdrop:#151b24;--atelier-surface:#1b222d;--atelier-side:#202a38;--atelier-border:#3b485b;--atelier-muted:#b0bed0;--atelier-paper:#202936;--color-line:var(--atelier-border);--whisper-line:var(--atelier-border);--whisper-loader:var(--color-primary);
  --signal-selected:#293d58;--signal-nav:#bac7d9;--signal-ink:#eef2f8;--signal-shell:#202a38;--signal-nav-active:#324967;--signal-rule:#405169;--signal-focus:#9fc5ff;
  --radius-box:.65rem;--radius-field:.45rem;--radius-selector:.4rem;--atelier-shadow:0 10px 28px #0003;
@@ -10,7 +10,7 @@
 [data-theme="whisper-light"]{
  color-scheme:light;--color-base-100:#fff;--color-base-200:#f1f4f8;--color-base-300:#e3e9f1;--color-base-content:#202c3b;
  --color-primary:#2458a8;--color-primary-content:#fff;--color-secondary:#475b76;--color-secondary-content:#fff;--color-accent:#2458a8;--color-accent-content:#fff;--color-neutral:#e4e9ef;--color-neutral-content:#202c3b;
- --color-info:#2458a8;--color-success:#216a48;--color-warning:#87540c;--color-error:#ad303b;--atelier-backdrop:#f1f4f7;--atelier-surface:#fff;--atelier-side:#eef2f7;--atelier-border:#cdd6e2;--atelier-muted:#526279;--atelier-paper:#fff;--color-line:var(--atelier-border);--whisper-line:var(--atelier-border);--whisper-loader:var(--color-primary);
+ --color-info:#2458a8;--color-info-content:#fff;--color-success:#216a48;--color-success-content:#fff;--color-warning:#87540c;--color-warning-content:#fff;--color-error:#ad303b;--color-error-content:#fff;--atelier-backdrop:#f1f4f7;--atelier-surface:#fff;--atelier-side:#eef2f7;--atelier-border:#cdd6e2;--atelier-muted:#526279;--atelier-paper:#fff;--color-line:var(--atelier-border);--whisper-line:var(--atelier-border);--whisper-loader:var(--color-primary);
  --signal-selected:#e4edfc;--signal-nav:#41526a;--signal-ink:#202c3b;--signal-shell:#fff;--signal-nav-active:#e4edfc;--signal-rule:#d8e0eb;--signal-focus:#2458a8;--atelier-shadow:0 8px 24px #273c5a13;
 }
 body.atelier-body{font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:14px;line-height:1.5}
@@ -44,3 +44,7 @@ body.atelier-body :focus-visible{outline:2px solid var(--signal-focus);outline-o
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 .signal-preview-label{font-size:11px;padding:4px 7px;border:1px solid var(--atelier-border);border-radius:5px;color:var(--atelier-muted);white-space:nowrap}@media(max-width:700px){.signal-preview-label{padding:3px 5px;font-size:10px}}
+
+/* Browser selection and caret follow the committed design system. */
+body.atelier-body ::selection{background:var(--color-primary);color:var(--color-primary-content)}
+body.atelier-body :is(input,textarea){caret-color:var(--color-primary)}

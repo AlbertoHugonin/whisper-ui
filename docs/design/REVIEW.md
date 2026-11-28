@@ -15,3 +15,7 @@ Scope: UI templates and styling, no replacement of API/database/worker contracts
 - 21 isolated browser tests and 5 JavaScript tests passed.
 - Live isolated preview: 24 route/viewport screenshots, authenticated and checked for horizontal document overflow and page errors.
 - Preview service is LAN-only HTTP on Jarvis VM port 18087, fake Redis, separate synthetic data and no workers. Use demo credentials only; do not upload confidential audio.
+
+## Production acceptance — 2026-11-28
+
+Owner approved Signal for replacement of the official frontend. Compared against current main: all existing upload, viewer, studio, preset, admin and summary functionality is retained. The application diff is limited to frontend assets/templates and design documentation/tests. Re-ran the full isolated Chromium suite (21 passed), JavaScript suites (5 passed), and summary unit tests (14 passed). Added two browser tests for light/dark theme persistence, keyboard skip/focus, normal (non-demo) rendering and responsive widths 1366 and 428; both passed. Fixed cache-busting of modified styles, semantic status foreground colors, selection/caret colors and keyboard skip target. Screenshots saved in local QA artifacts; physical iPhone/Safari and production inference were not exercised. No changes to worker, storage, account or database schema contracts. Promote the approved app through main and pin the image in homelab-infra; retain the prior image for rollback. The demo service is not required for the production frontend.
